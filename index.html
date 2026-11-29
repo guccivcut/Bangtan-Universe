@@ -1,36 +1,66 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#14071f">
+
   <title>Bangtan Universe</title>
 
+  <!-- Fonts. Change them whenever you want. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
   <style>
+
     :root {
-      color-scheme: dark;
+      --purple: #461e50;
+      --dark: #17091f;
+      --pink: #e45a83;
       --rose: #ffd8e3;
-      --ruby: #e45a83;
       --muted: #d6c1dc;
       --border: rgba(245,162,193,.32);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
       background: #090416;
       color: #fff3f7;
-      font-family: Arial, sans-serif;
+      font-family: 'DM Sans', Arial, sans-serif;
       line-height: 1.6;
     }
 
-    button { font: inherit; }
-    a { color: inherit; }
-    [hidden] { display: none !important; }
+    h1, h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 500;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
 
     .galaxy-photo,
     .galaxy-tint,
@@ -44,9 +74,12 @@
 
     .galaxy-photo {
       z-index: 0;
-      background: #120720
+
+      background:
+        #120720
         url("https://science.nasa.gov/wp-content/uploads/2023/07/24077659028-d39b9c4d04-o.jpg")
-        center/cover no-repeat;
+        center / cover no-repeat;
+
       filter:
         saturate(1.35)
         hue-rotate(12deg)
@@ -56,143 +89,201 @@
 
     .galaxy-tint {
       z-index: 1;
+
       background:
         radial-gradient(
           ellipse at 77% 22%,
           rgba(123,44,155,.40),
           transparent 54%
         ),
+
         radial-gradient(
           ellipse at 16% 72%,
           rgba(65,42,136,.35),
           transparent 56%
         ),
+
         radial-gradient(
           ellipse at 56% 87%,
           rgba(126,30,70,.24),
           transparent 51%
         ),
+
         linear-gradient(
           125deg,
-          rgba(7,3,23,.81),
-          rgba(28,8,53,.45),
-          rgba(8,3,25,.77)
+          rgba(7,3,23,.64),
+          rgba(28,8,53,.30),
+          rgba(8,3,25,.65)
         );
     }
 
-    #sky { z-index: 2; }
+    #sky {
+      z-index: 2;
+    }
 
     .site {
       position: relative;
       z-index: 3;
-      width: min(1120px, calc(100% - 32px));
+    }
+
+
+    /* Namjoon is the homepage.
+       Please don't break the layout, Joon. T-T */
+
+    .namjoon-home {
+      position: relative;
+      padding: 100px 24px 85px;
+      min-height: 630px;
+
+      /* TRANSPARENT so the constellation stays visible */
+      background: transparent;
+    }
+
+    .namjoon-layout {
+      max-width: 1120px;
       margin: auto;
+
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
     }
 
-    h1, h2 {
-      font-family: Georgia, serif;
-      font-weight: normal;
+
+    /* WWH and his broad shoulders are the title. */
+        .jin-intro {
+      text-align: left;
     }
 
-    .kicker {
-      color: #f0b5c9;
-      letter-spacing: .25em;
-      text-transform: uppercase;
-      font-size: .72rem;
+    .jin-title {
+      font-size: clamp(3.7rem,7vw,6rem);
+      line-height: .92;
+      margin: 0 0 20px;
+
+      text-shadow:
+        0 0 35px rgba(199,71,126,.48);
     }
 
-    .welcome {
-      padding: 76px 10px 34px;
+    .jin-tagline {
+      font-family:
+        'Cormorant Garamond',
+        Georgia,
+        serif;
+
+      font-size: 1.55rem;
+      color: #f0d9ec;
+      margin: 0 0 38px;
+    }
+
+
+    /* Streaming mission.*/
+
+    .hoseok-mission {
+      max-width: 440px;
+      font-size: .95rem;
+      color: #fff0f5;
+    }
+
+    .hoseok-mission strong {
+      color: #ffe1e9;
+    }
+
+    .hoseok-mission small {
+      display: block;
+      margin-top: 12px;
+    }
+
+
+    /* Yoongi is our tiny text.
+       Naturally. */
+
+    .yoongi-note {
+      color: #e5c8db;
+      font-size: .75rem;
+      line-height: 1.5;
+    }
+
+    .yoongi-extra-small {
+      font-size: .65rem;
+    }
+
+
+    /* Hobi is the button. */
+
+    .hobi-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 24px;
+
+      background: rgba(225,94,141,.88);
+      color: #fff7fa;
+
+      border: 1px solid rgba(255,206,224,.45);
+      border-radius: 9px;
+
+      font-family:
+        'Cormorant Garamond',
+        Georgia,
+        serif;
+
+      font-size: 1.3rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      transition:
+        background .2s,
+        transform .2s;
+    }
+
+    .hobi-button:hover {
+      background: #ed82a6;
+      transform: translateY(-3px);
+    }
+
+
+    /* Taehyung gets the OT7 constellation obviously*/
+
+    .taehyung-panel {
+      padding: 30px 28px 35px;
+
       text-align: center;
-    }
+      background: rgba(19,8,34,.79);
 
-    .welcome h1 {
-      font-size: clamp(3rem,7vw,5.2rem);
-      margin: 12px 0 8px;
-      text-shadow: 0 0 30px rgba(199,71,126,.48);
-    }
-
-    .welcome p:last-child {
-      color: #e9d4ec;
-      margin: 0;
-    }
-
-    .glass {
-      background: rgba(19,8,34,.77);
       border: 1px solid var(--border);
       border-radius: 22px;
-      box-shadow: 0 18px 65px rgba(5,2,13,.45);
+
+      box-shadow:
+        0 18px 65px rgba(5,2,13,.45);
+
       backdrop-filter: blur(9px);
     }
 
-    .hero {
-      max-width: 820px;
-      padding: 28px clamp(20px,5vw,48px) 36px;
-      margin: 0 auto 24px;
-      text-align: center;
+    .taehyung-stars {
+      max-width: 280px;
+      height: 190px;
+      margin: 0 auto 12px;
     }
 
-    .hero h2 {
-      font-size: clamp(2.2rem,5vw,3.5rem);
-      letter-spacing: .13em;
-      margin: 8px 0 16px;
-    }
-
-    .mission-link {
-      display: block;
-      padding: 16px 20px;
-      text-decoration: none;
-      border: 1px solid rgba(255,169,199,.5);
-      background: rgba(115,28,67,.32);
-      border-radius: 15px;
-      transition:
-        transform .2s,
-        background .2s;
-    }
-
-    .mission-link:hover {
-      transform: translateY(-2px);
-      background: rgba(137,40,83,.47);
-    }
-
-    .mission-link strong { color: #ffe1e9; }
-
-    .mission-link small {
-      display: block;
-      margin-top: 8px;
-      color: #f6b9cf;
-    }
-
-    .mission-link .smallaf  {
-      font-size: 0.6rem;
-      line-height: 1.5;
-      color: #d9b8c9;}
-
-    .major {
-      max-width: 260px;
-      height: 175px;
-      margin: 13px auto 5px;
-    }
-
-    .major svg {
+    .taehyung-stars svg {
       width: 100%;
       height: 100%;
     }
 
-    .small {
-      color: var(--muted);
-      font-size: .83rem;
+    .taehyung-panel .yoongi-note {
+      margin-top: 8px;
     }
 
-    .small.smallaf {
-      font-size: 0.6rem;
-    }
+
+    /* The progress math. Don't touch unless
+       we actually want to change how it works. */
 
     .metric {
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      margin: 12px 0 9px;
+
+      margin: 15px 0 9px;
+
       color: #ecd0e1;
       font-size: .83rem;
     }
@@ -207,88 +298,105 @@
     .meter-fill {
       height: 100%;
       width: 0;
-      background: linear-gradient(
-        90deg,#8e254c,#df5681,#ffbed3
-      );
+
+      background:
+        linear-gradient(
+          90deg,
+          #8e254c,
+          #df5681,
+          #ffbed3
+        );
     }
 
-    .notice {
-      max-width: 820px;
-      margin: 16px auto 0;
-      padding: 12px 18px;
-      text-align: center;
-      font-size: .82rem;
+    .progress-note {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    .stream-notice {
+      font-size: .72rem;
       color: #f0d5e0;
-      border: 1px solid rgba(236,145,179,.3);
-      border-radius: 13px;
-      background: rgba(79,25,58,.5);
+      text-align: right;
+      margin: 13px auto 0;
     }
 
-    .quick-nav { text-align: center; }
 
-    .quick-nav a {
-      display: inline-block;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      padding: 8px 17px;
-      border-radius: 999px;
-      background: rgba(48,17,44,.72);
-      font-size: .84rem;
+    /* Jimin gets the constellation cards.
+       Tiny details everywhere.*/
+
+    .jimin-section {
+      max-width: 1120px;
+      margin: auto;
+      padding: 60px 16px 30px;
+      scroll-margin-top: 20px;
     }
 
-    .chapter-section {
-      padding: 40px 0 18px;
-      scroll-margin-top: 15px;
-    }
-
-    .section-intro {
-      max-width: 750px;
-      margin: 0 auto 29px;
+    .jimin-heading {
       text-align: center;
+      margin: 0 auto 32px;
     }
 
-    .section-intro h2 {
-      font-size: clamp(2rem,4vw,2.8rem);
+    .kicker {
+      color: #f0b5c9;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      font-size: .72rem;
+    }
+
+    .jimin-heading h2 {
+      font-size: clamp(2.5rem,5vw,4rem);
       margin: 8px 0;
     }
 
-    .section-intro p:last-child {
+    .jimin-heading p:last-child {
       color: #e0cade;
     }
 
-    .atlas {
+    .jimin-grid {
       display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 18px;
+      grid-template-columns:
+        repeat(3,minmax(0,1fr));
+
+      gap: 20px;
     }
 
-    .song-card {
+    .jimin-card {
       width: 100%;
-      padding: 21px;
+      padding: 22px;
+
       text-align: left;
       color: #fff0f5;
       cursor: pointer;
-      border: 1px solid rgba(224,135,171,.3);
+
+      border:
+        1px solid rgba(224,135,171,.3);
+
       border-radius: 20px;
-      background: rgba(22,9,35,.81);
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(47,16,55,.88),
+          rgba(22,9,35,.88)
+        );
+
       transition:
         transform .2s,
         background .2s,
         border-color .2s;
     }
 
-    .song-card:hover {
+    .jimin-card:hover {
       transform: translateY(-4px);
       border-color: #ef9ab7;
-      background: rgba(53,13,47,.89);
-    }
 
-    .song-card:focus-visible,
-    a:focus-visible,
-    .close:focus-visible,
-    summary:focus-visible {
-      outline: 2px solid #ffbfd2;
-      outline-offset: 4px;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(83,25,69,.92),
+          rgba(35,10,47,.92)
+        );
     }
 
     .song-top {
@@ -298,7 +406,7 @@
     }
 
     .song-top strong {
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       line-height: 1.35;
     }
 
@@ -310,10 +418,10 @@
     .constellation-name {
       color: #e4a3bf;
       font-size: .81rem;
-      margin: 2px 0;
+      margin: 4px 0;
     }
 
-    .song-card svg {
+    .jimin-card svg {
       display: block;
       width: 100%;
       height: 150px;
@@ -326,7 +434,9 @@
       margin: 5px 0;
     }
 
-    .status.complete { color: #ffb7cc; }
+    .status.complete {
+      color: #ffb7cc;
+    }
 
     .hint {
       display: block;
@@ -336,156 +446,183 @@
       margin-top: 12px;
     }
 
+
+    /* Mikrokosmos time.
+       Please twinkle without taking the universe down. */
+
     .twinkle {
       animation:
-        starGlow var(--speed, 1.5s) ease-in-out infinite;
+        starGlow var(--speed,1.5s)
+        ease-in-out infinite;
+
       animation-delay: var(--offset,0s);
     }
 
     @keyframes starGlow {
-      0%,100% { opacity: .30;
-               filter: drop-shadow(0 0 1px #e45a83);
-              }
-      30% { opacity: 1;
-         filter: drop-shadow(0 0 8px #ffd6e3);
-          }
-      55% { opacity: .55;
-          filter: drop-shadow(0 0 2px #e45a83);
-          }
+      0%,100% {
+        opacity: .30;
+        filter: drop-shadow(0 0 1px #e45a83);
+      }
+
+      30% {
+        opacity: 1;
+        filter: drop-shadow(0 0 8px #ffd6e3);
+      }
+
+      55% {
+        opacity: .55;
+        filter: drop-shadow(0 0 2px #e45a83);
+      }
+
       75% {
-    opacity: .95;
-    filter: drop-shadow(0 0 6px #ffb4ce);
+        opacity: .95;
+        filter: drop-shadow(0 0 6px #ffb4ce);
       }
     }
 
-    .archive {
-      padding: 42px 0 15px;
-      scroll-margin-top: 20px;
+
+    /* Spring Day gets the archive.iykyk */
+
+    .springday-archive {
+      max-width: 1120px;
+      margin: auto;
+      padding: 45px 16px;
     }
 
-    .archive h2 {
+    .springday-archive h2 {
       text-align: center;
-      margin-bottom: 5px;
-      font-size: 2rem;
+      font-size: 2.5rem;
     }
 
     .archive-intro {
       text-align: center;
       color: #c8b7c9;
-      margin: 0 0 25px;
     }
 
     .archive-empty {
       max-width: 820px;
       margin: auto;
+      padding: 25px;
+
       text-align: center;
-      padding: 22px;
       color: #bcaab9;
-      border: 1px dashed rgba(186,157,181,.35);
+
+      border:
+        1px dashed rgba(186,157,181,.35);
+
       border-radius: 14px;
+      background: rgba(19,8,34,.65);
     }
 
     .archive-entry {
       margin: 14px 0;
-      border: 1px solid rgba(170,150,163,.34);
+
+      border:
+        1px solid var(--border);
+
       border-radius: 18px;
       overflow: hidden;
+
       background: rgba(25,20,32,.85);
     }
 
     .archive-entry summary {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
       padding: 20px;
       cursor: pointer;
       color: #d1c1ce;
-      list-style: none;
-    }
-
-    .archive-entry summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .archive-entry summary::after {
-      content: '+';
-      font-size: 1.4rem;
-    }
-
-    .archive-entry[open] summary::after {
-      content: '−';
     }
 
     .archive-body {
-      padding: 12px 20px 25px;
-      border-top: 1px solid rgba(179,151,175,.22);
+      padding: 20px;
     }
 
-    .archive-entry .song-card {
+    .archive-entry .jimin-card {
       filter: saturate(.5);
     }
 
+
     .future {
       max-width: 820px;
-      margin: 22px auto;
+      margin: 30px auto;
+      padding: 30px;
+
       text-align: center;
-      padding: 28px;
+
+      background: rgba(19,8,34,.78);
+      border: 1px solid var(--border);
+      border-radius: 20px;
     }
 
     footer {
       text-align: center;
       font-size: .72rem;
       color: #cfbfd3;
-      padding: 33px 12px 40px;
+      padding: 35px 15px 45px;
       line-height: 2;
     }
 
-    footer a { color: #ffd0df; }
-
-    dialog {
-      width: min(660px,calc(100% - 22px));
-      max-height: 92vh;
-      padding: 0;
-      border: 1px solid rgba(251,163,194,.58);
-      border-radius: 22px;
-      background: #180a25;
-      color: #fff2f7;
-      box-shadow: 0 24px 120px rgba(0,0,0,.7);
+    footer a {
+      color: #ffd0df;
     }
 
-    dialog::backdrop {
+
+    /* Jungkook handles the popup. because i feel like it. */
+
+    .jungkook-popup {
+      width: min(660px,calc(100% - 22px));
+      max-height: 92vh;
+
+      padding: 0;
+      border:
+        1px solid rgba(251,163,194,.58);
+
+      border-radius: 22px;
+
+      background: #180a25;
+      color: #fff2f7;
+
+      box-shadow:
+        0 24px 120px rgba(0,0,0,.7);
+    }
+
+    .jungkook-popup::backdrop {
       background: rgba(4,1,10,.82);
       backdrop-filter: blur(6px);
     }
 
-    .dialog-inner {
-      padding: 22px clamp(18px,4vw,36px) 35px;
+    .jungkook-inside {
+      padding:
+        22px clamp(18px,4vw,36px) 35px;
+
       text-align: center;
     }
 
-    .dialog-top {
+    .jungkook-top {
       display: flex;
       justify-content: flex-end;
     }
 
-    .close {
-  color: #ffe1eb;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  padding: 4px 8px;
-  font-size: 1.5rem;
-  cursor: pointer;}
+    .jungkook-close {
+      color: #ffe1eb;
+      background: transparent;
+      border: none;
+      box-shadow: none;
 
-.close:hover {
-  color: #ff8fb3;}
-
-    .dialog-inner h2 {
-      margin: 7px 0;
-      font-size: clamp(1.8rem,4vw,2.8rem);
+      padding: 4px 8px;
+      font-size: 1.5rem;
+      cursor: pointer;
     }
 
-    .dialog-constellation svg {
+    .jungkook-close:hover {
+      color: #ff8fb3;
+    }
+
+    .jungkook-inside h2 {
+      margin: 7px 0;
+      font-size: clamp(2rem,4vw,3rem);
+    }
+
+    .jungkook-stars svg {
       display: block;
       width: 100%;
       max-width: 540px;
@@ -493,27 +630,75 @@
       margin: 10px auto;
     }
 
-    .dialog-metric {
+    .jungkook-metric {
       max-width: 480px;
       margin: 18px auto;
     }
 
-    @media (max-width: 930px) {
-      .atlas {
-        grid-template-columns: repeat(2,minmax(0,1fr));
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid #ffbfd2;
+      outline-offset: 4px;
+    }
+
+
+    /* Mobile. Everyone stays together. OT7. */
+
+    @media (max-width: 850px) {
+      .namjoon-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .namjoon-home {
+        padding: 65px 20px;
+      }
+
+      .jin-intro {
+        text-align: center;
+      }
+
+      .hoseok-mission {
+        margin: auto;
+      }
+
+      .jimin-grid {
+        grid-template-columns:
+          repeat(2,minmax(0,1fr));
+      }
+
+      .stream-notice {
+        text-align: center;
       }
     }
 
     @media (max-width: 600px) {
-      .atlas { grid-template-columns: 1fr; }
-      .welcome { padding-top: 54px; }
-      .hero { padding: 24px 19px; }
-      .song-card svg { height: 140px; }
-      .dialog-constellation svg { height: 210px; }
+      .jin-title {
+        font-size: 3.8rem;
+      }
+
+      .jimin-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .jimin-card svg {
+        height: 140px;
+      }
+
+      .jungkook-stars svg {
+        height: 210px;
+      }
+
+      .taehyung-panel {
+        padding: 22px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      html {
+        scroll-behavior: auto;
+      }
 
       *,
       *::before,
@@ -522,8 +707,10 @@
         transition: none !important;
       }
     }
+
   </style>
 </head>
+
 
 <body>
 
@@ -531,85 +718,140 @@
   <div class="galaxy-tint" aria-hidden="true"></div>
   <canvas id="sky" aria-hidden="true"></canvas>
 
+
   <main class="site">
 
-    <header class="welcome">
-      <p class="kicker">MAPPING THE</p>
-      <h1>Bangtan Universe</h1>
-      <p>Every stream brings another star to life.</p>
-    </header>
+    <!-- Namjoon is driving. Seatbelts on. -->
 
-    <section class="hero glass" aria-labelledby="heroTitle">
+    <section class="namjoon-home">
 
-      <p class="kicker">✦ Current mission</p>
-      <h2 id="heroTitle">ARIRANG</h2>
+      <div class="namjoon-layout">
 
-      <a id="missionLink"
-         class="mission-link"
-         href="#chapter-1">
+        <div class="jin-intro">
 
-        Stream every song on ARIRANG to
-        <strong>500 million Spotify streams.</strong>
+          <h1 class="jin-title">
+            Bangtan<br>Universe
+          </h1>
 
-         <small class="smallaf">
-           No studio album has every track over 500M Spotify streams. Let’s make BTS the first. 
-         </small>
-        <small>Click to explore Chapter 01</small>
-      </a>
+          <p class="jin-tagline">
+            Every stream brings another star to life.
+          </p>
 
-      <div id="Seven"
-           class="major"
-           aria-label="OT7 chapter completion constellation">
+          <div class="hoseok-mission">
+
+            <p>
+              Stream every song on
+              <strong id="heroTitle">ARIRANG</strong>
+              to 500M Spotify streams.
+            </p>
+
+            <small class="yoongi-note">
+              No studio album has every track
+              over 500M Spotify streams.
+              Let's make BTS the first.
+            </small>
+
+          </div>
+
+          <a
+            id="missionLink"
+            class="hobi-button"
+            href="#chapter-1">
+            Chapter 01
+          </a>
+
+        </div>
+
+
+        <!-- The OT7 panel belongs to Tae. -->
+
+        <div>
+
+          <div class="taehyung-panel">
+
+            <div
+              id="Seven"
+              class="taehyung-stars"
+              aria-label="OT7 chapter completion constellation">
+            </div>
+
+            <p class="yoongi-note">
+              Each completed song mission
+              powers a star to 50%.
+            </p>
+
+            <div class="metric">
+
+              <span id="completedCount">
+                0 of 14 completed
+              </span>
+
+              <span id="overallPercent">
+                0%
+              </span>
+
+            </div>
+
+            <div class="meter">
+
+              <div
+                class="meter-fill"
+                id="overallBar">
+              </div>
+
+            </div>
+
+            <p class="progress-note">
+              Overall progress averages how close
+              all 14 songs are to their 500M goals.
+            </p>
+
+          </div>
+
+          <p
+            class="stream-notice"
+            id="reportNotice"
+            role="status">
+
+            Loading stream numbers...
+
+          </p>
+
+        </div>
+
       </div>
-
-      <p class="small smallaf">
-        Each completed song mission powers a star to 50%.
-      </p>
-
-      <div class="metric">
-        <span id="completedCount">0 of 14 completed</span>
-        <span id="overallPercent">0%</span>
-      </div>
-
-      <div class="meter">
-        <div class="meter-fill" id="overallBar"></div>
-      </div>
-      <p class="small">
-        Overall progress here is calculated by averaging how close each of the 14 songs
-        is to 500M streaming goals.
-      </p>
 
     </section>
 
-    <nav class="quick-nav">
-      <a id="archiveLink" href="#archive" hidden>
-        ✧ Older Chapters
-      </a>
-    </nav>
 
-    <div class="notice" id="reportNotice" role="status">
-      Streaming progress is loading…
-    </div>
+    <!-- Jimin has fourteen constellation cards. -->
 
-    <section class="chapter-section"
-             id="activeChapter"
-             aria-label="Current streaming chapter">
+    <section
+      class="jimin-section"
+      id="activeChapter"
+      aria-label="Current streaming chapter">
     </section>
 
-    <section class="archive" id="archive">
+
+    <!-- Spring Day archive. -->
+
+    <section
+      class="springday-archive"
+      id="archive">
 
       <h2>Older Chapters</h2>
 
       <p class="archive-intro">
-        Every finished chapter remains part of
-        our Bangtan Universe.
+        Every finished chapter stays
+        part of our Bangtan Universe.
       </p>
 
       <div id="archiveList"></div>
 
     </section>
 
-    <section class="future glass">
+
+    <section class="future">
 
       <p class="kicker">
         Bangtan Universe keeps growing
@@ -617,12 +859,13 @@
 
       <h2>The next chapter awaits</h2>
 
-      <p class="small">
-        When a new mission begins, it takes the top spot
-        and completed chapters move into the archive.
+      <p class="yoongi-note">
+        When a new mission begins, it takes the top spot.
+        Completed chapters move into the archive.
       </p>
 
     </section>
+
 
     <footer>
 
@@ -632,18 +875,22 @@
         href="https://science.nasa.gov/image-detail/24077659028-d39b9c4d04-o/"
         target="_blank"
         rel="noopener noreferrer">
+
         Original Hubble photograph
+
       </a>
 
       <br>
 
-      Constellation paths adapted from
+      Constellation illustrations created with reference to
 
       <a
         href="https://github.com/ofrohn/d3-celestial"
         target="_blank"
         rel="noopener noreferrer">
+
         D3-Celestial by Olaf Frohn
+
       </a>
 
       (BSD 3-Clause).
@@ -657,57 +904,79 @@
 
   </main>
 
-  <dialog id="songDialog" aria-labelledby="dialogTitle">
 
-    <div class="dialog-inner">
 
-      <div class="dialog-top">
+  <!-- Jungkook's little constellation universe. -->
+
+  <dialog
+    id="songDialog"
+    class="jungkook-popup"
+    aria-labelledby="dialogTitle">
+
+    <div class="jungkook-inside">
+
+      <div class="jungkook-top">
+
         <button
-          class="close"
+          class="jungkook-close"
           id="closeDialog"
           type="button"
-          aria-label="Close Constellation">
-          ✕
-        </button>
-      </div>
+          aria-label="Close constellation">
 
-      <p class="kicker" id="dialogChapter"></p>
+          ✕
+
+        </button>
+
+      </div>
 
       <h2 id="dialogTitle"></h2>
 
-      <p class="constellation-name" id="dialogPattern"></p>
+      <p
+        class="constellation-name"
+        id="dialogPattern">
+      </p>
 
       <div
-        class="dialog-constellation"
+        class="jungkook-stars"
         id="dialogStars">
       </div>
 
-      <div class="dialog-metric">
+      <div class="jungkook-metric">
 
         <div class="metric">
+
           <span id="dialogStreams"></span>
           <span id="dialogPercent"></span>
+
         </div>
 
         <div class="meter">
-          <div class="meter-fill" id="dialogBar"></div>
+
+          <div
+            class="meter-fill"
+            id="dialogBar">
+          </div>
+
         </div>
 
       </div>
 
-      <p class="small" id="dialogStatus"></p>
+      <p
+        class="yoongi-note"
+        id="dialogStatus">
+      </p>
 
     </div>
 
   </dialog>
 
+
+
   <script>
 
-    // Note to myself: this is the ONLY place to update
-    // Spotify totals every two days.
-    //
-    // No Spotify auto-sync here. Don't switch off preview
-    // until all 14 numbers are checked.
+    /*
+      CHARTMY SECTION. UPDATE NUMBERS HERE
+    */
 
     const streamReport = {
 
@@ -734,257 +1003,195 @@
     };
 
 
-    // These simplified sky paths come from D3-Celestial.
-    // Keep the license with the code.
-    //
-    // Copyright (c) 2015, Olaf Frohn. All rights reserved.
-    //
-    // Redistribution and use in source and binary forms,
-    // with or without modification, are permitted provided
-    // that source distributions retain this copyright notice,
-    // conditions, and disclaimer; binary distributions
-    // reproduce them in accompanying materials; and the names
-    // of the copyright holder/contributors aren't used to
-    // endorse a derived product without written permission.
-    //
-    // THE SOFTWARE IS PROVIDED "AS IS" WITHOUT EXPRESS OR
-    // IMPLIED WARRANTIES, INCLUDING MERCHANTABILITY OR FITNESS
-    // FOR A PARTICULAR PURPOSE. THE COPYRIGHT HOLDER AND
-    // CONTRIBUTORS ARE NOT LIABLE FOR DAMAGES ARISING FROM ITS
-    // USE, INCLUDING DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
-    // EXEMPLARY OR CONSEQUENTIAL DAMAGES, EVEN IF ADVISED
-    // OF THE POSSIBILITY OF SUCH DAMAGE.
-    //
-    // https://github.com/ofrohn/d3-celestial/blob/master/LICENSE
+    /*
+      The constellation coordinates.
+
+      Every [x,y] is a star.
+      Commas are NOT optional. Learned that the hard way.
+
+      Constellation drawings created using astronomical
+      reference charts, with D3-Celestial as an additional reference.
+
+      Copyright (c) 2015, Olaf Frohn. All rights reserved.
+
+      Redistribution and use in source and binary forms,
+      with or without modification, are permitted provided
+      that source distributions retain this copyright notice,
+      conditions, and disclaimer; binary distributions
+      reproduce them in accompanying materials; and the names
+      of the copyright holder/contributors aren't used to
+      endorse a derived product without written permission.
+
+      THE SOFTWARE IS PROVIDED "AS IS" WITHOUT EXPRESS OR
+      IMPLIED WARRANTIES, INCLUDING MERCHANTABILITY OR FITNESS
+      FOR A PARTICULAR PURPOSE. THE COPYRIGHT HOLDER AND
+      CONTRIBUTORS ARE NOT LIABLE FOR DAMAGES ARISING FROM ITS
+      USE, INCLUDING DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+      EXEMPLARY OR CONSEQUENTIAL DAMAGES, EVEN IF ADVISED
+      OF THE POSSIBILITY OF SUCH DAMAGE.
+
+      https://github.com/ofrohn/d3-celestial/blob/master/LICENSE
+    */
+
 
     const patterns = [
 
       {
         name: 'Orion',
         paths: [
-    // Upper shoulders and head
-    [[96, 38], [150, 18], [186, 48]],
-
-    // Left side: Betelgeuse to belt to Saiph
-    [[96, 38], [132, 86], [106, 137]],
-
-    // Right side: Bellatrix to belt to Rigel
-    [[186, 48], [156, 74], [214, 130]],
-
-    // Orion's three-star belt
-    [[132, 86], [144, 80], [156, 74]],
-
-    // Bottom connecting line
-    [[106, 137], [214, 130]]
-  ]
-},
+          [[96,38],[150,18],[186,48]],
+          [[96,38],[132,86],[106,137]],
+          [[186,48],[156,74],[214,130]],
+          [[132,86],[144,80],[156,74]],
+          [[106,137],[214,130]]
+        ]
+      },
 
       {
+        // Seven stars. Finally.
         name: 'Ursa Major · Big Dipper',
         paths: [
-    // Handle
-    [[32, 28], [110, 44], [145, 75], [182, 116]],
-
-    // Four-star bowl
-    [[182, 116], [174, 154], [254, 182],
-     [282, 136], [182, 116]]
-  ]
-},
+          [[32,28],[110,44],[145,75],[182,116]],
+          [[182,116],[174,154],[254,182],
+           [282,136],[182,116]]
+        ]
+      },
 
       {
         name: 'Cepheus',
         paths: [
-    [[105, 70], [195, 84], [186, 145],
-     [76, 140], [105, 70]],
-
-    [[105, 70], [184, 16], [195, 84]]
-  ]
-},
+          [[105,70],[195,84],[186,145],
+           [76,140],[105,70]],
+          [[105,70],[184,16],[195,84]]
+        ]
+      },
 
       {
         name: 'Cygnus',
         paths: [
-    // Main body: Deneb to Sadr to Albireo
-    [[119, 52], [144, 77], [200, 104], [252, 137]],
-
-    // Left wing extending downward
-    [[119, 52], [87, 70], [38, 122],
-     [96, 112], [144, 77]],
-
-    // Right wing extending upward
-    [[144, 77], [217, 59], [239, 28], [262, 18]],
-
-    // Upper branch from Deneb
-    [[119, 52], [163, 45], [239, 28]]
-  ]
-},
+          [[119,52],[144,77],[200,104],[252,137]],
+          [[119,52],[87,70],[38,122],
+           [96,112],[144,77]],
+          [[144,77],[217,59],[239,28],[262,18]],
+          [[119,52],[163,45],[239,28]]
+        ]
+      },
 
       {
         name: 'Scorpius',
-       paths: [
-    // Upper claw
-    [[224, 18], [240, 24], [250, 60]],
-
-    // Lower claw
-    [[250, 60], [248, 92], [248, 120]],
-
-    // Main body, passing near Antares
-    [[250, 60], [202, 80], [168, 98],
-     [142, 118], [122, 148]],
-
-    // Curved tail and stinger
-    [[122, 148], [116, 180], [110, 218],
-     [82, 230], [54, 230], [32, 204],
-     [44, 182], [60, 162]]
-  ]
-},
+        paths: [
+          [[224,18],[240,24],[250,60]],
+          [[250,60],[248,92],[248,120]],
+          [[250,60],[202,80],[168,98],
+           [142,118],[122,148]],
+          [[122,148],[116,180],[110,218],
+           [82,230],[54,230],[32,204],
+           [44,182],[60,162]]
+        ]
+      },
 
       {
         name: 'Leo',
-          paths: [
-    // Main body and hindquarters
-    [[54, 135], [105, 86], [201, 68],
-     [229, 82], [238, 114], [115, 120], [54, 135]],
-
-    // Curved head and mane
-    [[201, 68], [197, 45], [230, 16], [246, 28]]
-  ]
-},
+        paths: [
+          [[54,135],[105,86],[201,68],
+           [229,82],[238,114],[115,120],[54,135]],
+          [[201,68],[197,45],[230,16],[246,28]]
+        ]
+      },
 
       {
         name: 'Draco',
         paths: [
-    // Main winding body
-    [[34, 40], [64, 42], [88, 54], [108, 64], [126, 96],
-     [160, 118], [188, 132], [216, 122], [238, 96],
-     [248, 52], [266, 12]],
+          [[34,40],[64,42],[88,54],[108,64],
+           [126,96],[160,118],[188,132],
+           [216,122],[238,96],[248,52],[266,12]],
 
-    // Neck down to the head
-    [[44, 48], [58, 82], [74, 122]],
+          // The head is connected this time.
+          [[34,40],[44,48],[58,82],[74,122]],
 
-    // Small head / jaw shape
-    [[74, 122], [88, 132], [104, 130], [106, 116], [90, 108], [74, 122]]
-  ]
-},
+          [[74,122],[88,132],[104,130],
+           [106,116],[90,108],[74,122]]
+        ]
+      },
 
       {
         name: 'Pegasus',
-         paths: [
-    // Great Square
-    [[54, 48], [142, 56], [144, 116],
-     [36, 112], [54, 48]],
-
-    // Upper branch
-    [[142, 56], [170, 44], [214, 26]],
-
-    // Middle branch
-    [[142, 56], [166, 76], [172, 82],
-     [228, 68], [260, 62]],
-
-    // Lower branch ending at Enif
-    [[144, 116], [172, 128], [182, 134],
-     [228, 148], [268, 122]]
-  ]
-},
+        paths: [
+          [[54,48],[142,56],[144,116],
+           [36,112],[54,48]],
+          [[142,56],[170,44],[214,26]],
+          [[142,56],[166,76],[172,82],
+           [228,68],[260,62]],
+          [[144,116],[172,128],[182,134],
+           [228,148],[268,122]]
+        ]
+      },
 
       {
         name: 'Andromeda',
-       paths: [
-    // Almach to Mirach
-    [[58, 48], [110, 86]],
-
-    // Mirach upward toward Nimbus
-    [[110, 86], [126, 66], [138, 48], [116, 18]],
-
-    // Mirach to the right-side branch
-    [[110, 86], [148, 108], [186, 70], [210, 42], [252, 48]],
-
-    // Small vertical pair above the right-side branch
-    [[210, 42], [204, 24], [204, 12]],
-
-    // Mirach downward chain
-    [[110, 86], [148, 108], [144, 130], [132, 150]],
-
-    // Toward Alpheratz
-    [[148, 108], [186, 126]]
-  ]
-},
+        paths: [
+          [[58,48],[110,86]],
+          [[110,86],[126,66],[138,48],[116,18]],
+          [[110,86],[148,108],[186,70],
+           [210,42],[252,48]],
+          [[210,42],[204,24],[204,12]],
+          [[110,86],[148,108],[144,130],[132,150]],
+          [[148,108],[186,126]]
+        ]
+      },
 
       {
         name: 'Taurus',
         paths: [
-    // Upper horn
-    [[82, 14], [134, 53], [162, 79]],
-
-    // Left horn
-    [[40, 46], [139, 90], [155, 95], [170, 98]],
-
-    // Right horn
-    [[162, 79], [240, 67]],
-
-    // Central Hyades stars
-    [[162, 79], [169, 89], [170, 98]],
-
-    // Lower-right extension
-    [[170, 98], [201, 118], [260, 140]]
-  ]
-},
+          [[82,14],[134,53],[162,79]],
+          [[40,46],[139,90],[155,95],[170,98]],
+          [[162,79],[240,67]],
+          [[162,79],[169,89],[170,98]],
+          [[170,98],[201,118],[260,140]]
+        ]
+      },
 
       {
+        // Gemini has eight stars.
+        // We're not arguing about this again.
         name: 'Gemini',
         paths: [
-    // Upper chain
-    [[62, 18], [187, 64], [242, 80], [261, 76]],
-
-    // Short connection and lower chain
-    [[62, 18], [38, 51], [103, 98],
-     [144, 106], [215, 133]]
-  ]
-},
+          [[62,18],[187,64],[242,80],[261,76]],
+          [[62,18],[38,51],[103,98],
+           [144,106],[215,133]]
+        ]
+      },
 
       {
         name: 'Aquila',
         paths: [
-    // Altair with Tarazed and Alshain
-    [[96, 48], [112, 29]],
-    [[96, 48], [78, 65]],
-
-    // Altair connects to central junction
-    [[96, 48], [166, 91]],
-
-    // Left branch
-    [[166, 91], [82, 101], [30, 110]],
-
-    // Upper-right branch
-    [[166, 91], [238, 18], [258, 10]],
-
-    // Lower-right branch toward Lambda Aquilae
-    [[166, 91], [205, 143]]
-  ]
-},
+          [[96,48],[112,29]],
+          [[96,48],[78,65]],
+          [[96,48],[166,91]],
+          [[166,91],[82,101],[30,110]],
+          [[166,91],[238,18],[258,10]],
+          [[166,91],[205,143]]
+        ]
+      },
 
       {
         name: 'Corona Borealis',
-         paths: [
-    [[66, 36], [84, 105], [124, 122],
-     [160, 118], [198, 108], [236, 48], [212, 18]]
-  ]
-},
+        paths: [
+          [[66,36],[84,105],[124,122],
+           [160,118],[198,108],[236,48],[212,18]]
+        ]
+      },
 
       {
         name: 'Perseus',
         paths: [
-    // Upper-right branch from Mirfak
-    [[150, 50], [176, 29], [198, 12]],
+          [[150,50],[176,29],[198,12]],
+          [[150,50],[122,67],[92,108],
+           [86,130],[94,145],[114,143]],
+          [[150,50],[174,104],[182,120],[205,122]]
+        ]
+      }
 
-    // Long curved lower-left branch
-    [[150, 50], [122, 67], [92, 108],
-     [86, 130], [94, 145], [114, 143]],
-
-    // Lower-right branch
-    [[150, 50], [174, 104], [182, 120], [205, 122]]
-  ]
-}
     ];
 
 
@@ -1012,7 +1219,7 @@
       title: 'ARIRANG',
       goal: 500000000,
 
-      songs: titles.map((title, i) => ({
+      songs: titles.map((title,i) => ({
         title,
         pattern: patterns[i],
         plays: streamReport.counts[title]
@@ -1021,31 +1228,39 @@
     };
 
 
-    // TODO for later: Chapter 02 goes after ARIRANG,
-    // not inside its song list.
+    // Chapter 02 goes after ARIRANG.
+    // Not inside it. I'm looking at you, future me.
 
     const chapters = [arirang];
 
     const current = chapters[chapters.length - 1];
-    const older = chapters.slice(0, -1).reverse();
 
-    const el = id => document.getElementById(id);
+    // youngForever. Past chapters aren't forgotten.
+
+    const youngForever = chapters.slice(0,-1).reverse();
+
+
+    const el = id =>
+      document.getElementById(id);
+
 
     const millions = n =>
       (n / 1000000).toLocaleString(
         'en-US',
-        { maximumFractionDigits: 1 }
+        {maximumFractionDigits: 1}
       ) + 'M';
 
-    const share = (song, chapter) =>
-      Math.min(1, song.plays / chapter.goal);
+
+    const share = (song,chapter) =>
+      Math.min(1,song.plays / chapter.goal);
+
 
 
     function checkStreams() {
 
       if (titles.length !== patterns.length) {
         throw new Error(
-          'A song is missing its constellation.'
+          'One of the songs is missing its stars.'
         );
       }
 
@@ -1056,7 +1271,7 @@
           song.plays < 0
         ) {
           throw new Error(
-            `Check ${song.title}: stream count must be a whole number.`
+            `Check the number for ${song.title}.`
           );
         }
 
@@ -1079,7 +1294,7 @@
           parsed.toISOString().slice(0,10) !== date
         ) {
           throw new Error(
-            'Add the actual last-checked date as YYYY-MM-DD.'
+            'Use YYYY-MM-DD for the last checked date.'
           );
         }
 
@@ -1088,48 +1303,50 @@
     }
 
 
+
     function showUpdateNotice() {
 
       if (streamReport.preview) {
 
         el('reportNotice').textContent =
-          'Streams are updated every two days. ';
+          'Streams are updated every two days.';
 
-      } else {
-
-        const date = new Date(
-          streamReport.checkedOn + 'T00:00:00Z'
-        );
-
-        const when = date.toLocaleDateString(
-          'en-US',
-          {
-            month: 'long',
-            day: 'numeric',
-            year: 'numeric',
-            timeZone: 'UTC'
-          }
-        );
-
-        el('reportNotice').textContent =
-          `Spotify stream numbers are updated every two days. Last updated: ${when}.`;
+        return;
 
       }
+
+      const when = new Date(
+        streamReport.checkedOn + 'T00:00:00Z'
+      ).toLocaleDateString(
+        'en-US',
+        {
+          month: 'long',
+          day: 'numeric',
+          year: 'numeric',
+          timeZone: 'UTC'
+        }
+      );
+
+      el('reportNotice').textContent =
+        `Spotify streams updated manually every two days. Last updated: ${when}.`;
 
     }
 
 
-    function starPoints(paths) {
 
-      // Joined paths can share the same star.
-      // Count it once, or the percentages look wrong.
+    // Count each star once.
+    // Two lines share one star.
+
+    function countTheStars(paths) {
 
       const seen = new Map();
 
       for (const path of paths) {
+
         for (const point of path) {
-          seen.set(point.join(','), point);
+          seen.set(point.join(','),point);
         }
+
       }
 
       return [...seen.values()];
@@ -1137,7 +1354,21 @@
     }
 
 
-    function littleStar([x,y], lit, i, big) {
+
+    /*
+      Mikrokosmos.
+
+      Creates the little four-point stars.
+
+      lit = brightness.
+      0 means dim.
+      1 means fully illuminated.
+
+      DONT FORGET THE FREAKING COMMAS K, FFS
+      Coding is so fucking unserious.
+    */
+
+    function mikrokosmos([x,y],lit,i,big) {
 
       const twinkle = lit > 0 ? 'twinkle' : '';
 
@@ -1148,6 +1379,7 @@
       const offset = (
         -i * .83 % 3.7
       ).toFixed(2);
+
 
       return `
 
@@ -1197,45 +1429,48 @@
     }
 
 
-    function constellation(
-      paths,
-      fraction,
-      label,
-      big = false
-    ) {
 
-      const points = starPoints(paths);
+    function constellation(paths,fraction,label,big=false) {
 
-      // Give Big Dipper and Scorpius extra room
-const needsMoreRoom =
-  label.includes('Ursa Major') ||
-  label.includes('Scorpius')||
-  label.includes('Andromeda');
+      const points = countTheStars(paths);
 
-const xValues = points.map(p => p[0]);
-const yValues = points.map(p => p[1]);
 
-const minX = Math.min(...xValues);
-const maxX = Math.max(...xValues);
-const minY = Math.min(...yValues);
-const maxY = Math.max(...yValues);
+      // These three need extra room.
+      // Scorpius especially. That tail is dramatic as fuck.
 
-const padding = 24;
+      const needsMoreRoom =
+        label.includes('Ursa Major') ||
+        label.includes('Scorpius') ||
+        label.includes('Andromeda');
 
-const fittedViewBox = [
-  minX - padding,
-  minY - padding,
-  maxX - minX + padding * 2,
-  maxY - minY + padding * 2
-].join(' ');
+
+      const xValues = points.map(p => p[0]);
+      const yValues = points.map(p => p[1]);
+
+      const minX = Math.min(...xValues);
+      const maxX = Math.max(...xValues);
+      const minY = Math.min(...yValues);
+      const maxY = Math.max(...yValues);
+
+      const padding = 24;
+
+      const fittedViewBox = [
+        minX - padding,
+        minY - padding,
+        maxX - minX + padding * 2,
+        maxY - minY + padding * 2
+      ].join(' ');
+
 
       const totalLit =
-        Math.min(1, Math.max(0, fraction)) *
+        Math.min(1,Math.max(0,fraction)) *
         points.length;
 
+
       const positions = new Map(
-        points.map((p,i) => [p.join(','), i])
+        points.map((p,i) => [p.join(','),i])
       );
+
 
       const brightness = p =>
         Math.min(
@@ -1246,6 +1481,7 @@ const fittedViewBox = [
           )
         );
 
+
       const lines = paths.flatMap(
         path => path.slice(1).map((b,i) => {
 
@@ -1255,6 +1491,7 @@ const fittedViewBox = [
             brightness(a),
             brightness(b)
           );
+
 
           return `
 
@@ -1273,12 +1510,9 @@ const fittedViewBox = [
         })
       ).join('');
 
-      const smallerPattern =
-        label.includes('Ursa Major')||
-        label.includes('Scorpius');
-      
+
       const stars = points.map(
-        (p,i) => littleStar(
+        (p,i) => mikrokosmos(
           p,
           brightness(p),
           i,
@@ -1286,18 +1520,23 @@ const fittedViewBox = [
         )
       ).join('');
 
+
       const safeLabel = label
         .replace(/&/g,'and')
         .replace(/"/g,'');
 
+
+      const viewBox = big
+        ? '0 0 330 220'
+        : needsMoreRoom
+          ? fittedViewBox
+          : '0 0 300 155';
+
+
       return `
 
         <svg
-          viewBox="${big 
-                     ?'0 0 330 220' 
-                     : needsMoreRoom
-                     ? fittedViewBox
-                     :'0 0 300 155'}"
+          viewBox="${viewBox}"
           role="img"
           aria-label="${safeLabel}">
 
@@ -1311,7 +1550,18 @@ const fittedViewBox = [
     }
 
 
-    const sevenStars = [
+
+    /*
+      APOBANGPO.
+
+      Seven stars.
+      Fourteen songs.
+      Every completed song adds 50% to one star.
+
+      Two songs = one fully lit OT7 star.
+    */
+
+    const apobangpo = [
       [105,28],
       [165,28],
       [225,28],
@@ -1322,26 +1572,31 @@ const fittedViewBox = [
     ];
 
 
-    function card(song, chapter, index) {
 
-      const done = share(song, chapter);
+    /* Jimin's constellation cards */
+
+    function jiminCard(song,chapter,index) {
+
+      const done = share(song,chapter);
 
       const totalStars =
-        starPoints(song.pattern.paths).length;
+        countTheStars(song.pattern.paths).length;
 
       const glowing =
         Math.floor(done * totalStars);
+
 
       const status =
         song.plays >= chapter.goal
           ? '✦ Constellation complete'
           : `${glowing} of ${totalStars} stars illuminated`;
 
+
       return `
 
         <button
           type="button"
-          class="song-card"
+          class="jimin-card"
           data-chapter="${chapter.number}"
           data-index="${index}">
 
@@ -1372,10 +1627,7 @@ const fittedViewBox = [
           <div class="metric">
 
             <span>${millions(song.plays)}</span>
-
-            <span>
-              ${Math.round(done*100)}%
-            </span>
+            <span>${Math.round(done*100)}%</span>
 
           </div>
 
@@ -1399,14 +1651,15 @@ const fittedViewBox = [
     }
 
 
-    function songGrid(chapter) {
+
+    function jiminGrid(chapter) {
 
       return `
 
-        <div class="atlas">
+        <div class="jimin-grid">
 
           ${chapter.songs.map(
-            (song,i) => card(song,chapter,i)
+            (song,i) => jiminCard(song,chapter,i)
           ).join('')}
 
         </div>
@@ -1416,11 +1669,13 @@ const fittedViewBox = [
     }
 
 
+
     function showMission() {
 
       const finished = current.songs.filter(
         song => song.plays >= current.goal
       ).length;
+
 
       const average = current.songs.reduce(
         (total,song) =>
@@ -1428,46 +1683,38 @@ const fittedViewBox = [
         0
       ) / current.songs.length;
 
+
       el('heroTitle').textContent =
         current.title;
+
 
       el('missionLink').href =
         `#chapter-${current.number}`;
 
-      el('missionLink').innerHTML = `
 
-        Stream every song on
-        <strong>${current.title}</strong>
-        to
-        <strong>${millions(current.goal)} Spotify streams.</strong>
-
-<small class="smallaf">
-No studio album has every track over 500M Spotify streams. Let’s make BTS the first.
-   </small>
-
-        <small>
-          Click here to explore Chapter
-          ${String(current.number).padStart(2,'0')} 
-        </small>
-
-      `;
+      el('missionLink').textContent =
+        `Chapter ${String(current.number).padStart(2,'0')}`;
 
 
-      // OT7 is about complete songs, not the
-      // average percentage. Two songs = one star.
+      // OT7 counts completed songs.
+      // The progress percentage is an average.
+      // They are not the same thing.
 
       el('Seven').innerHTML = constellation(
-        [sevenStars],
+        [apobangpo],
         finished / 14,
         'OT7 constellation',
         true
       );
 
+
       el('completedCount').textContent =
         `${finished} of ${current.songs.length} completed`;
 
+
       el('overallPercent').textContent =
         `${Math.round(average*100)}%`;
+
 
       el('overallBar').style.width =
         `${average*100}%`;
@@ -1476,7 +1723,7 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
       el('activeChapter').innerHTML = `
 
         <div
-          class="section-intro"
+          class="jimin-heading"
           id="chapter-${current.number}">
 
           <p class="kicker">
@@ -1496,21 +1743,26 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
 
         </div>
 
-        ${songGrid(current)}
+        ${jiminGrid(current)}
 
       `;
 
     }
 
 
-    function showOlderChapters() {
 
-      el('archiveLink').hidden =
-        older.length === 0;
+    /*
+      Spring Day.
 
-      el('archiveList').innerHTML = older.length
+      Older chapters live here.
+      Nothing gets forgotten.
+    */
 
-        ? older.map(chapter => `
+    function springDay() {
+
+      el('archiveList').innerHTML = youngForever.length
+
+        ? youngForever.map(chapter => `
 
             <details class="archive-entry">
 
@@ -1524,7 +1776,7 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
               </summary>
 
               <div class="archive-body">
-                ${songGrid(chapter)}
+                ${jiminGrid(chapter)}
               </div>
 
             </details>
@@ -1543,26 +1795,26 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
           `;
 
 
-      // TODO (me): replace the empty archive message
-      // with a BTS meme when I find the right one.
+      // TODO: Find a Jin meme for the archive.
+      // Preferably something unhinged.
 
     }
 
 
+
+    /* Jungkook opens the constellation popups. */
+
     const popup = el('songDialog');
 
 
-    function openCard(chapter, index) {
+    function magicDoor(chapter,index) {
 
       const song = chapter.songs[index];
 
       const done = share(song,chapter);
 
       const count =
-        starPoints(song.pattern.paths).length;
-
-
-      el('dialogChapter').textContent = '';
+        countTheStars(song.pattern.paths).length;
 
 
       el('dialogTitle').textContent =
@@ -1581,7 +1833,6 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
 
 
       el('dialogStreams').textContent =
-
         `${song.plays.toLocaleString('en-US')} /
          ${chapter.goal.toLocaleString('en-US')}`;
 
@@ -1595,7 +1846,6 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
 
 
       el('dialogStatus').textContent =
-
         done === 1
 
           ? '✦ Constellation complete! Every star is shining.'
@@ -1608,34 +1858,39 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
     }
 
 
-    document.addEventListener('click', event => {
+
+    document.addEventListener('click',event => {
 
       if (!(event.target instanceof Element)) {
         return;
       }
 
-      const button = event.target.closest(
-        '.song-card'
-      );
+      const button =
+        event.target.closest('.jimin-card');
 
       if (!button) {
         return;
       }
 
+
       const chapter = chapters.find(
         c => c.number === Number(button.dataset.chapter)
       );
 
-      const index = Number(
-        button.dataset.index
-      );
+
+      const index =
+        Number(button.dataset.index);
+
 
       if (chapter && chapter.songs[index]) {
-        openCard(chapter,index);
+        magicDoor(chapter,index);
       }
 
     });
 
+
+
+    // Not today, bitch. Close the damn popup t_t.
 
     el('closeDialog').addEventListener(
       'click',
@@ -1643,7 +1898,7 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
     );
 
 
-    popup.addEventListener('click', event => {
+    popup.addEventListener('click',event => {
 
       if (event.target === popup) {
         popup.close();
@@ -1652,9 +1907,20 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
     });
 
 
+
+    /*
+      Moonchild.
+
+      The background sparkles are separate from
+      the constellation progress.
+
+      They're just vibing.
+    */
+
     const canvas = el('sky');
 
     const ctx = canvas.getContext('2d');
+
 
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
@@ -1666,17 +1932,19 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
     let seed = 14321;
 
 
+
     function random() {
 
       seed = seed * 16807 % 2147483647;
 
-      return (seed-1)/2147483646;
+      return (seed-1) / 2147483646;
 
     }
 
 
+
     const dots = Array.from(
-      {length: 170},
+      {length:170},
       () => ({
         x: random(),
         y: random(),
@@ -1686,8 +1954,9 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
     );
 
 
-    const sparkles = Array.from(
-      {length: 23},
+
+    const moonchild = Array.from(
+      {length:23},
       () => ({
         x: random(),
         y: random(),
@@ -1698,6 +1967,7 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
     );
 
 
+
     function sizeSky() {
 
       const ratio = Math.min(
@@ -1705,11 +1975,14 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
         2
       );
 
+
       width = window.innerWidth;
       height = window.innerHeight;
 
+
       canvas.width = Math.round(width*ratio);
       canvas.height = Math.round(height*ratio);
+
 
       ctx.setTransform(
         ratio,0,0,ratio,0,0
@@ -1718,7 +1991,8 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
     }
 
 
-    function paintSparkle(star, alpha) {
+
+    function paintSparkle(star,alpha) {
 
       const r = star.r;
 
@@ -1735,6 +2009,7 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
       const glow = ctx.createRadialGradient(
         0,0,0,0,0,r*3.4
       );
+
 
       glow.addColorStop(
         0,
@@ -1808,7 +2083,15 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
     }
 
 
-    function drawSky(time = 0) {
+
+    /*
+      Magic Shop, but make it astronomy.
+
+      This draws the background stars.
+      The song constellations are handled elsewhere.
+    */
+
+    function magicShop(time=0) {
 
       ctx.clearRect(
         0,0,width,height
@@ -1819,6 +2102,7 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
 
         ctx.fillStyle =
           `rgba(255,224,238,${star.alpha})`;
+
 
         ctx.beginPath();
 
@@ -1835,7 +2119,7 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
       }
 
 
-      for (const star of sparkles) {
+      for (const star of moonchild) {
 
         const light = reducedMotion
 
@@ -1845,17 +2129,29 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
               time*.001*star.speed + star.phase
             );
 
+
         paintSparkle(star,light);
 
       }
 
 
       if (!reducedMotion) {
-        requestAnimationFrame(drawSky);
+        requestAnimationFrame(magicShop);
       }
 
     }
 
+
+
+    /*
+      Everything starts here.
+
+      If the constellations vaporize again:
+      1. Check the commas.
+      2. Check the brackets.
+      3. Check the browser console.
+      4. Scream.
+    */
 
     try {
 
@@ -1865,35 +2161,40 @@ No studio album has every track over 500M Spotify streams. Let’s make BTS the 
 
       showMission();
 
-      showOlderChapters();
+      springDay();
 
 
       if (ctx) {
 
         sizeSky();
-        drawSky();
 
-        window.addEventListener('resize', () => {
+        magicShop();
+
+
+        window.addEventListener('resize',() => {
 
           sizeSky();
 
           if (reducedMotion) {
-            drawSky();
+            magicShop();
           }
 
         });
 
       }
 
-    } catch (err) {
+    }
+
+    catch (err) {
 
       console.error(
-        'Bangtan Universe could not load streaming progress:',
+        'Bangtan Universe could not load:',
         err
       );
 
+
       el('reportNotice').textContent =
-        'Please check the streaming numbers in the code before publishing.';
+        'Check the stream numbers or code before publishing.';
 
     }
 
