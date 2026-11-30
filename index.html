@@ -476,8 +476,91 @@
         filter: drop-shadow(0 0 6px #ffb4ce);
       }
     }
+    
+/* The stars wake up one at a time. */
 
+.bangtan-trace .trace-star {
+  opacity: 0;
+  animation: starArrives .45s ease-out both;
+  animation-delay: var(--at);
+}
 
+.bangtan-trace .trace-star.earned-star {
+  animation: earnedStarArrives .55s ease-out both;
+  animation-delay: var(--at);
+}
+
+.bangtan-trace .trace-line {
+  stroke-dasharray: var(--distance);
+  stroke-dashoffset: var(--distance);
+  animation: lineTravels .5s linear both;
+  animation-delay: var(--at);
+}
+
+@keyframes lineTravels {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes starArrives {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes earnedStarArrives {
+  0% {
+    opacity: 0;
+    filter: brightness(1);
+  }
+
+  65% {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* Replay is just text. No extra box. */
+.replay-bangtan {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px auto 12px;
+  padding: 4px 6px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #f4b9d2;
+  font-family: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
+
+.replay-bangtan:hover {
+  color: #fff0f7;
+  text-decoration: underline;
+}
+
+/* Don't animate for people who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .bangtan-trace .trace-star,
+  .bangtan-trace .trace-star.earned-star {
+    animation: none;
+    opacity: 1;
+    filter: none;
+  }
+
+  .bangtan-trace .trace-line {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
     /* Spring Day gets the archive.iykyk */
 
     .springday-archive {
@@ -771,6 +854,16 @@
               class="taehyung-stars"
               aria-label="OT7 chapter completion constellation">
             </div>
+
+            
+            <button
+             id="replayAll"
+             class="replay-bangtan"
+              type="button">
+            ↻ Replay All
+              </button>
+
+
 
             <p class="yoongi-note">
               Each completed song mission
@@ -1427,136 +1520,179 @@
 
 
 
-    function constellation(paths,fraction,label,big=false) {
+// Half a second for the light to travel between stars.
+const bangtanStep = 500;
 
-      const points = countTheStars(paths);
+function constellation(paths, fraction, label, big = false) {
 
+  const points = countTheStars(paths);
 
-      // These three need extra room.
-      // Scorpius especially. That tail is dramatic as fuck.
+  const needsMoreRoom =
+    label.includes('Ursa Major') ||
+    label.includes('Scorpius') ||
+    label.includes('Andromeda');
 
-      const needsMoreRoom =
-        label.includes('Ursa Major') ||
-        label.includes('Scorpius') ||
-        label.includes('Andromeda');
+  const xValues = points.map(p => p[0]);
+  const yValues = points.map(p => p[1]);
 
+  const minX = Math.min(...xValues);
+  const maxX = Math.max(...xValues);
+  const minY = Math.min(...yValues);
+  const maxY = Math.max(...yValues);
 
-      const xValues = points.map(p => p[0]);
-      const yValues = points.map(p => p[1]);
+  const padding = 24;
 
-      const minX = Math.min(...xValues);
-      const maxX = Math.max(...xValues);
-      const minY = Math.min(...yValues);
-      const maxY = Math.max(...yValues);
+  const fittedViewBox = [
+    minX - padding,
+    minY - padding,
+    maxX - minX + padding * 2,
+    maxY - minY + padding * 2
+  ].join(' ');
 
-      const padding = 24;
+  const viewBox = big
+    ? '0 0 330 220'
+    : needsMoreRoom
+      ? fittedViewBox
+      : '0 0 300 155';
 
-      const fittedViewBox = [
-        minX - padding,
-        minY - padding,
-        maxX - minX + padding * 2,
-        maxY - minY + padding * 2
-      ].join(' ');
+  // Same streaming calculations as before.
+  const totalLit =
+    Math.min(1, Math.max(0, fraction)) *
+    points.length;
 
+  const positions = new Map(
+    points.map((p, i) => [p.join(','), i])
+  );
 
-      const totalLit =
-        Math.min(1,Math.max(0,fraction)) *
-        points.length;
+  const brightness = p =>
+    Math.min(
+      1,
+      Math.max(
+        0,
+        totalLit - positions.get(p.join(','))
+      )
+    );
 
+  // Collect the lines in the order they're drawn.
+  const connections = [];
 
-      const positions = new Map(
-        points.map((p,i) => [p.join(','),i])
-      );
+  for (const path of paths) {
+    for (let i = 1; i < path.length; i++) {
+      connections.push({
+        from: path[i - 1],
+        to: path[i]
+      });
+    }
+  }
 
+  // When does each star first appear?
+  const arrivals = new Map();
 
-      const brightness = p =>
-        Math.min(
-          1,
-          Math.max(
-            0,
-            totalLit - positions.get(p.join(','))
-          )
-        );
+  connections.forEach((line, i) => {
+    const start = line.from.join(',');
+    const end = line.to.join(',');
 
-
-      const lines = paths.flatMap(
-        path => path.slice(1).map((b,i) => {
-
-          const a = path[i];
-
-          const glow = Math.min(
-            brightness(a),
-            brightness(b)
-          );
-
-
-          return `
-
-            <line
-              x1="${a[0]}"
-              y1="${a[1]}"
-              x2="${b[0]}"
-              y2="${b[1]}"
-              stroke="#ed8eaf"
-              stroke-width=".9"
-              opacity="${.13 + glow*.66}"
-            />
-
-          `;
-
-        })
-      ).join('');
-
-
-      const stars = points.map(
-        (p,i) => mikrokosmos(
-          p,
-          brightness(p),
-          i,
-          big
-        )
-      ).join('');
-
-
-      const safeLabel = label
-        .replace(/&/g,'and')
-        .replace(/"/g,'');
-
-
-      const viewBox = big
-        ? '0 0 330 220'
-        : needsMoreRoom
-          ? fittedViewBox
-          : '0 0 300 155';
-
-
-      return `
-
-        <svg
-          viewBox="${viewBox}"
-          role="img"
-          aria-label="${safeLabel}">
-
-          ${lines}
-          ${stars}
-
-        </svg>
-
-      `;
-
+    if (!arrivals.has(start)) {
+      arrivals.set(start, i * bangtanStep);
     }
 
+    if (!arrivals.has(end)) {
+      arrivals.set(end, (i + 1) * bangtanStep);
+    }
+  });
 
+  // Dim lines show where the constellation will be drawn.
+  const guides = connections.map(line => `
+    <line
+      x1="${line.from[0]}"
+      y1="${line.from[1]}"
+      x2="${line.to[0]}"
+      y2="${line.to[1]}"
+      stroke="#765374"
+      stroke-width=".65"
+      opacity=".3"
+    />
+  `).join('');
 
-    /*
-      APOBANGPO.
+  const lines = connections.map((line, i) => {
 
-      Seven stars.
-      Fourteen songs.
-      Every completed song adds 50% to one star.
+    const a = line.from;
+    const b = line.to;
 
-      Two songs = one fully lit OT7 star.
-    */
+    const distance = Math.hypot(
+      b[0] - a[0],
+      b[1] - a[1]
+    );
+
+    // Both connected stars must be illuminated
+    // for the line to glow brightly.
+    const glow = Math.min(
+      brightness(a),
+      brightness(b)
+    );
+
+    return `
+      <line
+        class="trace-line"
+        x1="${a[0]}"
+        y1="${a[1]}"
+        x2="${b[0]}"
+        y2="${b[1]}"
+        stroke="#ed8eaf"
+        stroke-width="1.2"
+        opacity="${.06 + glow * .75}"
+        style="
+          --distance:${distance};
+          --at:${i * bangtanStep}ms;
+        "
+      />
+    `;
+  }).join('');
+
+  // Every star appears, but its actual brightness
+  // still depends on the streaming percentage.
+  const stars = points.map((p, i) => {
+
+    const lit = brightness(p);
+    const arrival = arrivals.get(p.join(',')) ?? 0;
+
+    const earned = lit > 0
+      ? 'earned-star'
+      : '';
+
+    return `
+      <g
+        class="trace-star ${earned}"
+        style="--at:${arrival}ms"
+      >
+        ${mikrokosmos(p, lit, i, big)}
+      </g>
+    `;
+  }).join('');
+
+  const safeLabel = label
+    .replace(/&/g, 'and')
+    .replace(/"/g, '');
+
+  const drawTime =
+    connections.length * bangtanStep + 700;
+
+  return `
+    <svg
+      class="bangtan-trace"
+      viewBox="${viewBox}"
+      data-draw-time="${drawTime}"
+      role="img"
+      aria-label="${safeLabel}"
+    >
+      ${guides}
+      ${lines}
+      ${stars}
+    </svg>
+  `;
+}
+
+    /*Every completed song adds 50% to one star. Two songs = one fully lit OT7 star.*/
 
     const apobangpo = [
       [105,28],
@@ -2150,6 +2286,44 @@
       4. Scream.
     */
 
+    
+// Seven minutes after the drawing finishes.
+
+const bangtanHold = 7 * 60 * 1000;
+
+let bangtanReplayTimer;
+
+function scheduleBangtanReplay() {
+  clearTimeout(bangtanReplayTimer);
+
+  if (reducedMotion) return;
+
+  const times = [
+    ...document.querySelectorAll('.bangtan-trace')
+  ].map(svg => Number(svg.dataset.drawTime) || 0);
+
+  const longestDrawing = Math.max(0, ...times);
+
+  bangtanReplayTimer = setTimeout(
+    replayBangtan,
+    longestDrawing + bangtanHold
+  );
+}
+
+function replayBangtan() {
+  clearTimeout(bangtanReplayTimer);
+
+  // Restart the SVG animations.
+  // Nothing happens to the actual stream numbers.
+  document.querySelectorAll('.bangtan-trace')
+    .forEach(svg => {
+      const fresh = svg.cloneNode(true);
+      svg.replaceWith(fresh);
+    });
+
+  scheduleBangtanReplay();
+}
+
     try {
 
       checkStreams();
@@ -2159,6 +2333,9 @@
       showMission();
 
       springDay();
+
+el('replayAll').addEventListener('click', replayBangtan);
+scheduleBangtanReplay();
 
 
       if (ctx) {
