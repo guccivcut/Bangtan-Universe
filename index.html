@@ -1721,7 +1721,7 @@ function constellation(paths, fraction, label, big = false) {
       return `
 
        <div class="jimin-card"
-       role="group"
+       role="button"
        tabindex="0"
        aria-label="Open details for ${song.title}"
        data-chapter="${chapter.number}"
@@ -1769,7 +1769,10 @@ function constellation(paths, fraction, label, big = false) {
 
           <small class="hint">
             Click to enlarge ✧
-          </small>`;
+          </small>
+
+          </div>
+          `;
 
     }
 
