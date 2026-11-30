@@ -522,23 +522,23 @@
   }
 }
 
-.replay-bangtan {
+.play-bangtan {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin: 6px auto 12px;
-  padding: 4px 6px;
+  margin: 4px auto 8px;
+  padding: 2px 4px;
   background: transparent;
   border: none;
   box-shadow: none;
-  color: #f4b9d2;
+  color: #e63950;
   font-family: inherit;
-  font-size: .78rem;
+  font-size: .55rem;
   cursor: pointer;
 }
 
-.replay-bangtan:hover {
-  color: #fff0f7;
+.play-bangtan:hover {
+  color: #ff6478;
   text-decoration: underline;
 }
 
@@ -556,6 +556,27 @@
     stroke-dashoffset: 0;
   }
 }
+    
+/* The drawing stays visible until Play is clicked. */
+.bangtan-trace:not(.is-playing) .trace-star {
+  animation: none;
+  opacity: 1;
+}
+
+.bangtan-trace:not(.is-playing) .trace-line {
+  animation: none;
+  stroke-dashoffset: 0;
+}
+.song-tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.song-tile .jimin-card {
+  flex: 1;
+}
+
     /* Spring Day gets the archive.iykyk */
 
     .springday-archive {
@@ -852,10 +873,10 @@
 
             
             <button
-             id="replayAll"
-             class="replay-bangtan"
+             data-play="ot7"
+             class="play-bangtan"
               type="button">
-            ↻ Replay All
+            Play
               </button>
 
 
@@ -1692,8 +1713,7 @@ function constellation(paths, fraction, label, big = false) {
       [138,204]
     ];
 
-
-
+    
     /* Jimin's constellation cards */
 
     function jiminCard(song,chapter,index) {
@@ -1714,6 +1734,8 @@ function constellation(paths, fraction, label, big = false) {
 
 
       return `
+
+       <div class="song-tile">
 
         <button
           type="button"
@@ -1749,8 +1771,13 @@ function constellation(paths, fraction, label, big = false) {
 
             <span>${millions(song.plays)}</span>
             <span>${Math.round(done*100)}%</span>
-
-          </div>
+                <button
+               type="button class="play-bangtan"
+               data-play="song">
+                 Play
+                  </button>
+  
+                </div>
 
           <div class="meter">
 
@@ -1771,8 +1798,6 @@ function constellation(paths, fraction, label, big = false) {
 
     }
 
-
-
     function jiminGrid(chapter) {
 
       return `
@@ -1788,8 +1813,6 @@ function constellation(paths, fraction, label, big = false) {
       `;
 
     }
-
-
 
     function showMission() {
 
@@ -1978,8 +2001,6 @@ function constellation(paths, fraction, label, big = false) {
 
     }
 
-
-
     document.addEventListener('click',event => {
 
       if (!(event.target instanceof Element)) {
@@ -2027,16 +2048,8 @@ function constellation(paths, fraction, label, big = false) {
 
     });
 
-
-
-    /*
-      Moonchild.
-
-      The background sparkles are separate from
-      the constellation progress.
-
-      They're just vibing.
-    */
+    /*Moonchild.The background sparkles are separate from
+      the constellation progress.*/
 
     const canvas = el('sky');
 
@@ -2062,8 +2075,6 @@ function constellation(paths, fraction, label, big = false) {
 
     }
 
-
-
     const dots = Array.from(
       {length:170},
       () => ({
@@ -2073,8 +2084,6 @@ function constellation(paths, fraction, label, big = false) {
         alpha: .2 + random()*.48
       })
     );
-
-
 
     const moonchild = Array.from(
       {length:23},
@@ -2086,8 +2095,6 @@ function constellation(paths, fraction, label, big = false) {
         phase: random()*Math.PI*2
       })
     );
-
-
 
     function sizeSky() {
 
@@ -2110,8 +2117,6 @@ function constellation(paths, fraction, label, big = false) {
       );
 
     }
-
-
 
     function paintSparkle(star,alpha) {
 
@@ -2203,14 +2208,8 @@ function constellation(paths, fraction, label, big = false) {
 
     }
 
-
-
-    /*
-      Magic Shop, but make it astronomy.
-
-      This draws the background stars.
-      The song constellations are handled elsewhere.
-    */
+    /*Magic Shop for the background stars.
+      The song constellations are handled elsewhere.*/
 
     function magicShop(time=0) {
 
@@ -2262,55 +2261,41 @@ function constellation(paths, fraction, label, big = false) {
 
     }
 
-
-
-    /*
-      Everything starts here.
-
-      If the constellations vaporize again:
+    /*If the constellations vaporize again:
       1. Check the commas.
       2. Check the brackets.
       3. Check the browser console.
-      4. Scream.
-    */
-
-    
-// Seven minutes after the drawing finishes.
-
-const bangtanHold = 7 * 60 * 1000;
-
-let bangtanReplayTimer;
-
-function scheduleBangtanReplay() {
-  clearTimeout(bangtanReplayTimer);
-
+      4. Scream */
+      
+// Only the constellation chosen by the visitor plays.
+function playBangtan(button) {
   if (reducedMotion) return;
 
-  const times = [
-    ...document.querySelectorAll('.bangtan-trace')
-  ].map(svg => Number(svg.dataset.drawTime) || 0);
+  const target = button.dataset.play === 'ot7'
+    ? el('Seven')
+    : button.closest('.song-tile');
 
-  const longestDrawing = Math.max(0, ...times);
+  if (!target) return;
 
-  bangtanReplayTimer = setTimeout(
-    replayBangtan,
-    longestDrawing + bangtanHold
-  );
+  const svg = target.querySelector('.bangtan-trace');
+
+  if (!svg) return;
+
+  // Restart only this constellation's animation.
+  const fresh = svg.cloneNode(true);
+  fresh.classList.add('is-playing');
+  svg.replaceWith(fresh);
 }
 
-function replayBangtan() {
-  clearTimeout(bangtanReplayTimer);
+document.addEventListener('click', event => {
+  if (!(event.target instanceof Element)) return;
 
-  // Restart the SVG animations.
-  // Nothing happens to the actual stream numbers.
-  document.querySelectorAll('.bangtan-trace')
-    .forEach(svg => {
-      const fresh = svg.cloneNode(true);
-      svg.replaceWith(fresh);
-    });
+  const button = event.target.closest('.play-bangtan');
 
-  scheduleBangtanReplay();
-}
+  if (!button) return;
+
+  playBangtan(button);
+});
 
     try {
 
@@ -2321,10 +2306,6 @@ function replayBangtan() {
       showMission();
 
       springDay();
-
-el('replayAll').addEventListener('click', replayBangtan);
-scheduleBangtanReplay();
-
 
       if (ctx) {
 
