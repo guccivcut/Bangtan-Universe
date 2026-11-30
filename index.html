@@ -522,26 +522,6 @@
   }
 }
 
-.play-bangtan {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 4px auto 8px;
-  padding: 2px 4px;
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  color: #e63950;
-  font-family: inherit;
-  font-size: .55rem;
-  cursor: pointer;
-}
-
-.play-bangtan:hover {
-  color: #ff6478;
-  text-decoration: underline;
-}
-
 /* Don't animate for people who prefer reduced motion. */
 @media (prefers-reduced-motion: reduce) {
   .bangtan-trace .trace-star,
@@ -567,15 +547,20 @@
   animation: none;
   stroke-dashoffset: 0;
 }
-.song-tile {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+    
+/* Tap the stars to play. No button needed. */
+
+.bangtan-trace {
+  cursor: pointer;
 }
 
-.song-tile .jimin-card {
-  flex: 1;
+.bangtan-trace:focus-visible {
+  outline: 2px solid #e45a83;
+  outline-offset: 3px;
+  border-radius: 8px;
 }
+
+
 
     /* Spring Day gets the archive.iykyk */
 
@@ -1690,17 +1675,17 @@ function constellation(paths, fraction, label, big = false) {
     <svg
       class="bangtan-trace"
       viewBox="${viewBox}"
-      data-draw-time="${drawTime}"
-      role="img"
-      aria-label="${safeLabel}"
-    >
-      ${guides}
-      ${lines}
-      ${stars}
-    </svg>
-  `;
+       role="button"
+    tabindex="0"
+    aria-label="Play constellation animation: ${safeLabel}">
+    
+    ${guides}
+    ${lines}
+    ${stars}
+  </svg>
+`;
 }
-
+    
     /*Every completed song adds 50% to one star. Two songs = one fully lit OT7 star.*/
 
     const apobangpo = [
@@ -1735,13 +1720,12 @@ function constellation(paths, fraction, label, big = false) {
 
       return `
 
-       <div class="song-tile">
-
-        <button
-          type="button"
-          class="jimin-card"
-          data-chapter="${chapter.number}"
-          data-index="${index}">
+       <div class="jimin-card"
+       role="group"
+       tabindex="0"
+       aria-label="Open details for ${song.title}"
+       data-chapter="${chapter.number}"
+       data-index="${index}">
 
           <div class="song-top">
 
@@ -1771,12 +1755,7 @@ function constellation(paths, fraction, label, big = false) {
 
             <span>${millions(song.plays)}</span>
             <span>${Math.round(done*100)}%</span>
-                <button
-               type="button class="play-bangtan"
-               data-play="song">
-                 Play
-                  </button>
-  
+                
                 </div>
 
           <div class="meter">
@@ -1790,11 +1769,7 @@ function constellation(paths, fraction, label, big = false) {
 
           <small class="hint">
             Click to enlarge ✧
-          </small>
-
-        </button>
-
-      `;
+          </small>`;
 
     }
 
@@ -2001,34 +1976,63 @@ function constellation(paths, fraction, label, big = false) {
 
     }
 
-    document.addEventListener('click',event => {
+  
+// Tap the stars = animation.
+// Tap anywhere else on the card = enlarged constellation.
 
-      if (!(event.target instanceof Element)) {
-        return;
-      }
+document.addEventListener('click', event => {
 
-      const button =
-        event.target.closest('.jimin-card');
+  if (!(event.target instanceof Element)) return;
 
-      if (!button) {
-        return;
-      }
+  const sky = event.target.closest('svg.bangtan-trace');
 
+  if (sky) {
+    playBangtan(sky);
+    return;
+  }
 
-      const chapter = chapters.find(
-        c => c.number === Number(button.dataset.chapter)
-      );
+  const card = event.target.closest('.jimin-card');
 
+  if (!card) return;
 
-      const index =
-        Number(button.dataset.index);
+  openBangtanCard(card);
 
+});
 
-      if (chapter && chapter.songs[index]) {
-        magicDoor(chapter,index);
-      }
+function openBangtanCard(card) {
 
-    });
+  const chapter = chapters.find(
+    c => c.number === Number(card.dataset.chapter)
+  );
+
+  const index = Number(card.dataset.index);
+
+  if (chapter && chapter.songs[index]) {
+    magicDoor(chapter,index);
+  }
+
+}
+
+// Keyboard support for both actions.
+
+document.addEventListener('keydown', event => {
+
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  if (!(event.target instanceof Element)) return;
+
+  if (event.target.matches('svg.bangtan-trace')) {
+
+    event.preventDefault();
+    playBangtan(event.target);
+
+  } else if (event.target.matches('.jimin-card')) {
+
+    event.preventDefault();
+    openBangtanCard(event.target);
+
+  }
+
+});
 
 
 
@@ -2267,35 +2271,21 @@ function constellation(paths, fraction, label, big = false) {
       3. Check the browser console.
       4. Scream */
       
-// Only the constellation chosen by the visitor plays.
-function playBangtan(button) {
+
+// Only the constellation someone taps gets animated.
+      function playBangtan(svg) {
+
   if (reducedMotion) return;
 
-  const target = button.dataset.play === 'ot7'
-    ? el('Seven')
-    : button.closest('.song-tile');
+  const wasFocused = document.activeElement === svg;
 
-  if (!target) return;
-
-  const svg = target.querySelector('.bangtan-trace');
-
-  if (!svg) return;
-
-  // Restart only this constellation's animation.
   const fresh = svg.cloneNode(true);
   fresh.classList.add('is-playing');
+
   svg.replaceWith(fresh);
-}
 
-document.addEventListener('click', event => {
-  if (!(event.target instanceof Element)) return;
-
-  const button = event.target.closest('.play-bangtan');
-
-  if (!button) return;
-
-  playBangtan(button);
-});
+  if (wasFocused) fresh.focus();}
+ 
 
     try {
 
